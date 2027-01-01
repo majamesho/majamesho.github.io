@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.majamesho.savings",
+    "sha256_cert_fingerprints": ["8B:C0:DD:FC:3F:F7:3C:39:FD:E5:51:18:A1:95:A8:CE:6C:4D:2C:C5:7B:06:7B:9D:00:AC:AE:7F:FA:DD:E5:89"]
+  }
+}]
