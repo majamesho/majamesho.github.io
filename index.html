@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>365-day savings challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #eff4f1;
+      --card: #ffffff;
+      --text: #0f241d;
+      --muted: #64756e;
+      --border: #e3eae6;
+      --green: #0f4c3a;
+      --green-deep: #0c3b2e;
+      --gold: #e6c67c;
+      --gold-soft: #eddba9;
+      --sage: #dcece3;
+      --sage-pill: #e1eee6;
+      --mint-input: #e8f0ec;
+      --radius-card: 18px;
+      --radius-btn: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1714;
+        --card: #17221e;
+        --text: #eef2f0;
+        --muted: #9bada5;
+        --border: #293832;
+        --green: #1b6b53;
+        --green-deep: #103d2f;
+        --gold: #d8bd83;
+        --gold-soft: #bfa46d;
+        --sage: #223a32;
+        --sage-pill: #1e332b;
+        --mint-input: #1e2d27;
+      }
+    }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 76px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      padding: 18px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: calc(100vh - 76px);
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 2px;
+    }
+
+    h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+    }
+
+    /* HOME HERO */
+    .hero {
+      background: var(--green-deep);
+      color: #ffffff;
+      border: none;
+      padding: 18px;
+      border-radius: 18px;
+    }
+
+    .hero .label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    .hero .total {
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.15;
+      margin: 6px 0 12px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 99px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .hero-pct {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+      min-width: 28px;
+      text-align: right;
+    }
+
+    .hero .remaining {
+      font-size: 0.8rem;
+      opacity: 0.88;
+      margin-top: 10px;
+    }
+
+    /* PICKER CARD */
+    .picker-card {
+      padding: 18px 16px;
+    }
+
+    .picker-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .picked-value {
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      background: var(--mint-input);
+      border: 1px solid transparent;
+      border-radius: 99px;
+      padding: 8px 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.25;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .chip small {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      opacity: 0.75;
+    }
+
+    .chip.active {
+      background: var(--green-deep);
+      color: #ffffff;
+    }
+
+    .chip.active small {
+      opacity: 0.88;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-radius: var(--radius-btn);
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s;
+      background: var(--card);
+      color: var(--text);
+      width: 100%;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--green-deep);
+      border-color: var(--green-deep);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: var(--card);
+      border: 1.5px solid var(--green-deep);
+      color: var(--green-deep);
+    }
+
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.45; pointer-events: none; }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* BORDERLESS 3-STAT ROW ON HOME */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      padding: 10px 4px 4px;
+      text-align: center;
+    }
+
+    .stat-item {
+      position: relative;
+      padding: 4px 6px;
+    }
+
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    /* NUMBERS PAGE */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 2px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      stroke: var(--muted);
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 16px 12px 40px;
+      border-radius: 99px;
+      border: none;
+      background: var(--mint-input);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .search-box::placeholder { color: var(--muted); }
+    .search-box:focus { outline: 2px solid var(--gold); }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .filter-row .chip {
+      background: var(--mint-input);
+      padding: 10px 0;
+      font-size: 0.82rem;
+      border-radius: 99px;
+    }
+
+    .filter-row .chip.active {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .numbers-card {
+      padding: 14px;
+    }
+
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+    }
+
+    .num-cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.12s;
+      user-select: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num-cell.done {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: var(--green-deep);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.7px;
+    }
+
+    .num-cell.picked {
+      border: 2px solid var(--gold);
+      background: var(--card);
+      box-shadow: 0 0 0 2px rgba(230, 198, 124, 0.25);
+      color: var(--text);
+    }
+
+    .num-cell:active { transform: scale(0.93); }
+
+    /* PROGRESS PAGE */
+    .progress-hero {
+      background: var(--green-deep);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ph-col {
+      padding-right: 6px;
+    }
+
+    .ph-col:not(:last-child) {
+      border-right: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .ph-label {
+      font-size: 0.72rem;
+      line-height: 1.25;
+      opacity: 0.88;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .ph-value {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.15;
+    }
+
+    .month-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .month-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+
+    .month-label {
+      width: 58px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 9px;
+      background: var(--mint-input);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 99px;
+    }
+
+    .month-amount {
+      width: 66px;
+      text-align: right;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .milestone-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .milestone {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .milestone:last-child { border-bottom: none; }
+
+    .ms-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+    }
+
+    .ms-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.6px solid var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    .ms-dot.reached {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #14231d;
+      font-weight: 900;
+    }
+
+    .ms-status {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .ms-status.reached {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .savings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .saving-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .saving-item:last-child { border-bottom: none; }
+    .saving-date { color: var(--muted); }
+    .saving-amount { font-weight: 700; }
+
+    .empty {
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 70px;
+      padding: 6px 10px 10px;
+      z-index: 100;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 54px;
+      border-radius: 99px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+    }
+
+    .nav-item.active {
+      background: var(--sage-pill);
+      color: var(--green-deep);
+    }
+
+    /* Keep subtle gold top indicator on active tab as requested */
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 28%;
+      right: 28%;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    /* PROFILE */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .input-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .input-group input {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--mint-input);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toggle {
+      width: 48px;
+      height: 28px;
+      border-radius: 99px;
+      background: var(--border);
+      border: none;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .toggle.on { background: var(--green); }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s;
+    }
+
+    .toggle.on::after { transform: translateX(20px); }
+
+    .backup-code {
+      width: 100%;
+      min-height: 76px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--mint-input);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.74rem;
+      resize: vertical;
+      margin: 8px 0;
+    }
+
+    .page { display: none; flex-direction: column; gap: 14px; }
+    .page.active { display: flex; }
+
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: all 0.22s ease;
+      pointer-events: none;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 370px) {
+      .numbers-grid { gap: 5px; }
+      .num-cell { font-size: 0.68rem; border-radius: 9px; }
+      .hero .total { font-size: 1.95rem; }
+      .ph-value { font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- HOME -->
+    <div class="page active" id="page-home">
+      <h1 id="home-greeting">Your savings</h1>
+
+      <div class="card hero">
+        <div class="label">You have saved</div>
+        <div class="total" id="home-total">रु 0</div>
+        <div class="hero-progress-row">
+          <div class="progress-track">
+            <div class="progress-fill" id="home-progress"></div>
+          </div>
+          <div class="hero-pct" id="home-pct">0%</div>
+        </div>
+        <div class="remaining" id="home-remaining">रु 66,795 remaining for रु 66,795</div>
+      </div>
+
+      <div class="card picker-card">
+        <div class="picker-title">Your chosen number</div>
+        <div class="picked-value" id="picked-display">?</div>
+
+        <div class="chips" id="range-chips">
+          <button class="chip active" data-range="any">Any<small>(1-365)</small></button>
+          <button class="chip" data-range="light">Light<small>(1-100)</small></button>
+          <button class="chip" data-range="medium">Medium<small>(101-250)</small></button>
+          <button class="chip" data-range="high">High<small>(251-365)</small></button>
+        </div>
+
+        <div class="btn-stack">
+          <button class="btn btn-primary" id="btn-pick">Pick a number</button>
+          <button class="btn btn-outline" id="btn-save" disabled>Mark as saved</button>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-item">
+          <div class="stat-value" id="stat-done">0</div>
+          <div class="stat-label">numbers done</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-streak">0</div>
+          <div class="stat-label">day streak</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-today">रु 0</div>
+          <div class="stat-label">saved today</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NUMBERS -->
+    <div class="page" id="page-numbers">
+      <h1>My numbers</h1>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.5" y2="16.5"></line>
+        </svg>
+        <input type="search" class="search-box" id="search-numbers" placeholder="Search a number" inputmode="numeric">
+      </div>
+      <div class="filter-row">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="left">Left</button>
+        <button class="chip" data-filter="done">Done</button>
+      </div>
+      <div class="card numbers-card">
+        <div class="numbers-grid" id="numbers-grid"></div>
+      </div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="page" id="page-progress">
+      <h1>Progress</h1>
+
+      <div class="progress-hero">
+        <div class="ph-col">
+          <div class="ph-label">Completion</div>
+          <div class="ph-value" id="progress-percent">0%</div>
+        </div>
+        <div class="ph-col">
+          <div class="ph-label">Average per saving</div>
+          <div class="ph-value" id="progress-avg">रु 0</div>
+        </div>
+        <div class="ph-col">
+          <div class="ph-label">Expected finish</div>
+          <div class="ph-value" id="progress-finish">—</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>By month</h2>
+        <div class="month-bars" id="month-bars"></div>
+      </div>
+
+      <div class="card">
+        <h2>Milestones</h2>
+        <div class="milestone-list" id="milestone-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>Recent savings</h2>
+        <div class="savings-list" id="recent-savings"></div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="page" id="page-profile">
+      <h1>Profile</h1>
+      <div class="card">
+        <h2>Account</h2>
+        <p id="auth-status" style="font-size:0.85rem;color:var(--muted);margin-bottom:10px;">Register or sign in with Gmail to keep your savings online.</p>
+        <button class="btn btn-primary" id="btn-google">Continue with Google</button>
+        <button class="btn" id="btn-signout" hidden>Sign out</button>
+      </div>
+      <div class="card">
+        <div class="input-group">
+          <label for="profile-name">Name</label>
+          <input type="text" id="profile-name" placeholder="e.g. Aarav" autocomplete="off">
+        </div>
+        <div class="input-group" style="margin-bottom:0;">
+          <label for="profile-goal">Saving for</label>
+          <input type="text" id="profile-goal" placeholder="e.g. Emergency fund" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toggle-row">
+          <span style="font-weight:700; font-size:0.94rem;">Sounds</span>
+          <button class="toggle on" id="sound-toggle" aria-label="Toggle sounds"></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Backup</h2>
+        <button class="btn btn-primary" id="btn-copy-backup">Copy backup</button>
+        <textarea class="backup-code" id="backup-code" placeholder="Paste backup code here to restore..." rows="3"></textarea>
+        <button class="btn" id="btn-restore">Restore</button>
+      </div>
+
+      <div class="card">
+        <button class="btn" id="btn-reset" style="border-color:#c0392b; color:#c0392b;">Start over</button>
+        <div class="empty" style="padding:10px 0 0; font-size:0.78rem;">
+          Without sign-in, progress is saved only in this browser.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-item active" data-page="home">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" data-page="numbers">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Numbers</span>
+    </button>
+    <button class="nav-item" data-page="progress">
+      <svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+      <span>Progress</span>
+    </button>
+    <button class="nav-item" data-page="profile">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.5 5-5 8-5s6.2 1.5 8 5"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      const TOTAL_SAVINGS = 66795;
+      const LS_KEY = 'savings365_data_v2';
+      const MILESTONES = [1000, 5000, 10000, 25000, 50000, 66795];
+      const RANGE_MAP = { any:[1,365], light:[1,100], medium:[101,250], high:[251,365] };
+
+      let state = { saved:{}, picked:null, name:'', goal:'', soundOn:true, range:'any' };
+      let currentFilter = 'all';
+      let searchQuery = '';
+      let resetConfirmTimer = null;
+      let resetArmed = false;
+      let audioCtx = null;
+      let toastTimer = null;
+
+      function formatMoney(n) {
+        return 'रु ' + Number(n).toLocaleString('en-IN');
+      }
+
+      function todayISO() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+      }
+
+      function localDay(iso) {
+        const d = new Date(iso);
+        return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+      }
+
+      function dateFromISO(iso) {
+        const [y,m,d] = iso.split('-').map(Number);
+        return new Date(y, m-1, d);
+      }
+
+      function getTotalSaved() {
+        return Object.keys(state.saved).reduce((s,n) => s + Number(n), 0);
+      }
+
+      function getDoneCount() { return Object.keys(state.saved).length; }
+
+      function getUnusedInRange(rangeKey) {
+        const [min,max] = RANGE_MAP[rangeKey] || RANGE_MAP.any;
+        const out = [];
+        for (let i=min; i<=max; i++) if (!state.saved[i]) out.push(i);
+        return out;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(LS_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              state.saved = p.saved && typeof p.saved === 'object' ? p.saved : {};
+              state.picked = typeof p.picked === 'number' ? p.picked : null;
+              state.name = typeof p.name === 'string' ? p.name : '';
+              state.goal = typeof p.goal === 'string' ? p.goal : '';
+              state.soundOn = typeof p.soundOn === 'boolean' ? p.soundOn : true;
+              state.range = RANGE_MAP[p.range] ? p.range : 'any';
+              state.updatedAt = Number(p.updatedAt) || 0;
+            }
+          }
+        } catch(e) {}
+        const clean = {};
+        for (const k of Object.keys(state.saved)) {
+          const n = Number(k);
+          if (n>=1 && n<=365) clean[n] = state.saved[k];
+        }
+        state.saved = clean;
+      }
+
+      function saveState() {
+        state.updatedAt = Date.now();
+        try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e) {}
+        if (window.onStateSaved) window.onStateSaved();
+      }
+
+      // SOUND
+      function ensureAudio() {
+        if (!state.soundOn) return null;
+        if (!audioCtx) {
+          try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { return null; }
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+        return audioCtx;
+      }
+
+      function playTone(freq, startTime, duration) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const peak = 0.035;
+        gain.gain.setValueAtTime(0, startTime);
+        gain.gain.linearRampToValueAtTime(peak, startTime + 0.02);
+        gain.gain.setValueAtTime(peak, startTime + duration - 0.25);
+        gain.gain.linearRampToValueAtTime(0, startTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + duration);
+      }
+
+      function playSequence(notes) {
+        if (!state.soundOn) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        notes.forEach((f,i) => playTone(f, now + i*0.09, 0.3));
+      }
+
+      const SOUNDS = {
+        tab:[520], pick:[392,494,587,784], save:[660,880,1320],
+        undo:[330,220], milestone:[523,659,784,1047,784,1047], toggle:[660,880]
+      };
+      function playSound(name) {
+        if (!state.soundOn) return;
+        if (SOUNDS[name]) playSequence(SOUNDS[name]);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      // RENDER HOME
+      function renderHome() {
+        const total = getTotalSaved();
+        const done = getDoneCount();
+        const pct = Math.min(100, Math.round((total / TOTAL_SAVINGS) * 100));
+        const remaining = Math.max(0, TOTAL_SAVINGS - total);
+
+        document.getElementById('home-greeting').textContent =
+          state.name.trim() ? `Welcome back, ${state.name.trim()}` : 'Your savings';
+
+        document.getElementById('home-total').textContent = formatMoney(total);
+        document.getElementById('home-progress').style.width = pct + '%';
+        document.getElementById('home-pct').textContent = pct + '%';
+
+        if (total >= TOTAL_SAVINGS) {
+          document.getElementById('home-remaining').textContent = 'Challenge complete!';
+        } else {
+          const g = state.goal.trim() ? ` for ${state.goal.trim()}` : ' remaining for रु 66,795';
+          document.getElementById('home-remaining').textContent =
+            state.goal.trim() ? `${formatMoney(remaining)} remaining for ${state.goal.trim()}` : `${formatMoney(remaining)} remaining for ${formatMoney(TOTAL_SAVINGS)}`;
+        }
+
+        document.getElementById('picked-display').textContent = state.picked ? String(state.picked) : '?';
+        document.querySelectorAll('#range-chips .chip').forEach(c =>
+          c.classList.toggle('active', c.dataset.range === state.range)
+        );
+        document.getElementById('btn-save').disabled = !state.picked;
+        document.getElementById('stat-done').textContent = done;
+
+        // streak
+        const savedDates = new Set(Object.values(state.saved).map(iso => localDay(iso)));
+        let streak = 0;
+        let d = new Date();
+        if (!savedDates.has(todayISO())) d.setDate(d.getDate() - 1);
+        while (true) {
+          const iso = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+          if (savedDates.has(iso)) { streak++; d.setDate(d.getDate() - 1); } else break;
+        }
+        document.getElementById('stat-streak').textContent = streak;
+
+        // saved today
+        const t = todayISO();
+        let todaySum = 0;
+        for (const [num, iso] of Object.entries(state.saved)) {
+          if (localDay(iso) === t) todaySum += Number(num);
+        }
+        document.getElementById('stat-today').textContent = formatMoney(todaySum);
+      }
+
+      // RENDER NUMBERS
+      function renderNumbers() {
+        const grid = document.getElementById('numbers-grid');
+        const doneSet = new Set(Object.keys(state.saved).map(Number));
+        let html = '';
+
+        for (let i=1; i<=365; i++) {
+          const isDone = doneSet.has(i);
+          const isPicked = state.picked === i;
+          if (currentFilter === 'left' && isDone) continue;
+          if (currentFilter === 'done' && !isDone) continue;
+          if (searchQuery.trim() && String(i) !== searchQuery.trim()) continue;
+
+          let cls = 'num-cell';
+          if (isDone) cls += ' done';
+          if (isPicked) cls += ' picked';
+          html += `<button class="${cls}" data-num="${i}">${i}</button>`;
+        }
+        grid.innerHTML = html || '<div class="empty" style="grid-column:1/-1;">No numbers match.</div>';
+      }
+
+      // RENDER PROGRESS
+      function renderProgress() {
+        const total = getTotalSaved();
+        const done = getDoneCount();
+        const pct = done === 0 ? 0 : Math.round((done / 365) * 100);
+
+        document.getElementById('progress-percent').textContent = pct + '%';
+        const avg = done > 0 ? Math.round(total / done) : 0;
+        document.getElementById('progress-avg').textContent = formatMoney(avg);
+
+        // expected finish
+        const dates = Object.values(state.saved).map(iso => localDay(iso)).sort();
+        const finishEl = document.getElementById('progress-finish');
+        if (done >= 365) {
+          finishEl.textContent = 'Done';
+        } else if (dates.length < 2) {
+          finishEl.textContent = '—';
+        } else {
+          const first = dateFromISO(dates[0]);
+          const now = new Date();
+          const daysElapsed = Math.max(1, Math.round((now - first) / 86400000));
+          const rate = done / daysElapsed;
+          const daysLeft = Math.ceil((365 - done) / Math.max(rate, 0.01));
+          const finish = new Date(now.getTime() + daysLeft * 86400000);
+          finishEl.textContent = finish.toLocaleString('en', { month:'short', year:'numeric' });
+        }
+
+        // by month
+        const monthBars = document.getElementById('month-bars');
+        const now = new Date();
+        const months = [];
+        for (let i=11; i>=0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          months.push({
+            key: d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'),
+            label: d.toLocaleString('en', { month:'short', year:'numeric' }),
+            total: 0
+          });
+        }
+        const map = {};
+        months.forEach(m => map[m.key] = m);
+        for (const [num, iso] of Object.entries(state.saved)) {
+          const k = localDay(iso).slice(0,7);
+          if (map[k]) map[k].total += Number(num);
+        }
+        const maxVal = Math.max(1, ...months.map(m => m.total));
+        monthBars.innerHTML = months.filter(m => m.total > 0 || true).map(m => {
+          const w = Math.round((m.total / maxVal) * 100);
+          return `<div class="month-row">
+            <div class="month-label">${m.label}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${w}%"></div></div>
+            <div class="month-amount">${m.total ? formatMoney(m.total) : '—'}</div>
+          </div>`;
+        }).join('');
+
+        // milestones
+        document.getElementById('milestone-list').innerHTML = MILESTONES.map(ms => {
+          const reached = total >= ms;
+          const left = Math.max(0, ms - total);
+          return `<div class="milestone">
+            <div class="ms-left">
+              <span class="ms-dot ${reached ? 'reached' : ''}">${reached ? '✓' : ''}</span>
+              <span>${formatMoney(ms)}</span>
+            </div>
+            <span class="ms-status ${reached ? 'reached' : ''}">
+              ${reached ? 'Reached' : formatMoney(left) + ' left'}
+            </span>
+          </div>`;
+        }).join('');
+
+        // recent
+        const entries = Object.entries(state.saved)
+          .map(([num, iso]) => ({ num:Number(num), iso }))
+          .sort((a,b) => (a.iso < b.iso ? 1 : -1))
+          .slice(0,10);
+
+        document.getElementById('recent-savings').innerHTML = entries.length
+          ? entries.map(e => {
+              const d = dateFromISO(localDay(e.iso));
+              return `<div class="saving-item">
+                <span class="saving-date">${d.toLocaleString('en',{month:'short',day:'numeric'})}</span>
+                <span class="saving-amount">${formatMoney(e.num)}</span>
+              </div>`;
+            }).join('')
+          : '<div class="empty">No savings yet.</div>';
+      }
+
+      function renderProfile() {
+        document.getElementById('profile-name').value = state.name;
+        document.getElementById('profile-goal').value = state.goal;
+        document.getElementById('sound-toggle').classList.toggle('on', state.soundOn);
+      }
+
+      function renderAll() {
+        renderHome();
+        renderNumbers();
+        renderProgress();
+        renderProfile();
+      }
+
+      // ACTIONS
+      function pickNumber() {
+        const unused = getUnusedInRange(state.range);
+        if (!unused.length) return showToast('No unused numbers in this range');
+        state.picked = unused[Math.floor(Math.random() * unused.length)];
+        saveState();
+        playSound('pick');
+        renderHome();
+        renderNumbers();
+      }
+
+      function markAsSaved() {
+        if (!state.picked) return;
+        const num = state.picked;
+        if (state.saved[num]) return showToast('Already saved');
+        const prevTotal = getTotalSaved();
+        state.saved[num] = new Date().toISOString();
+        state.picked = null;
+        saveState();
+        playSound('save');
+
+        const newTotal = getTotalSaved();
+        const hit = MILESTONES.find(ms => prevTotal < ms && newTotal >= ms);
+        if (hit) {
+          setTimeout(() => playSound('milestone'), 280);
+          showToast(`Milestone reached: ${formatMoney(hit)}`);
+        } else {
+          showToast(`Saved ${formatMoney(num)}`);
+        }
+
+        renderHome();
+        renderNumbers();
+        renderProgress();
+      }
+
+      function toggleSaved(num) {
+        if (state.saved[num]) {
+          delete state.saved[num];
+          if (state.picked === num) state.picked = null;
+          saveState();
+          playSound('undo');
+          showToast('Removed');
+        } else {
+          state.saved[num] = new Date().toISOString();
+          if (state.picked === num) state.picked = null;
+          saveState();
+          playSound('save');
+          showToast(`Saved ${formatMoney(num)}`);
+        }
+        renderHome();
+        renderNumbers();
+        renderProgress();
+      }
+
+      function switchPage(page) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + page).classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(n =>
+          n.classList.toggle('active', n.dataset.page === page)
+        );
+        window.location.hash = page === 'home' ? '' : page;
+        playSound('tab');
+        if (page === 'home') renderHome();
+        if (page === 'numbers') renderNumbers();
+        if (page === 'progress') renderProgress();
+        if (page === 'profile') renderProfile();
+      }
+
+      // BACKUP
+      function copyBackup() {
+        try {
+          const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+          navigator.clipboard.writeText(b64).then(() => showToast('Backup copied'))
+            .catch(() => {
+              document.getElementById('backup-code').value = b64;
+              showToast('Backup ready in box');
+            });
+        } catch(e) { showToast('Could not backup'); }
+      }
+
+      function restoreBackup() {
+        const code = document.getElementById('backup-code').value.trim();
+        if (!code) return showToast('Paste backup code first');
+        try {
+          const parsed = JSON.parse(decodeURIComponent(escape(atob(code))));
+          if (!parsed || typeof parsed !== 'object' || typeof parsed.saved !== 'object')
+            throw new Error('bad');
+          const clean = {};
+          for (const [k,v] of Object.entries(parsed.saved)) {
+            const n = Number(k);
+            if (n>=1 && n<=365 && typeof v === 'string') clean[n] = v;
+          }
+          state.saved = clean;
+          state.name = typeof parsed.name === 'string' ? parsed.name : '';
+          state.goal = typeof parsed.goal === 'string' ? parsed.goal : '';
+          state.soundOn = typeof parsed.soundOn === 'boolean' ? parsed.soundOn : true;
+          state.range = RANGE_MAP[parsed.range] ? parsed.range : 'any';
+          state.picked = null;
+          saveState();
+          renderAll();
+          playSound('save');
+          showToast('Backup restored');
+          document.getElementById('backup-code').value = '';
+        } catch(e) { showToast('Invalid backup code'); }
+      }
+
+      // RESET
+      function resetAll() {
+        const btn = document.getElementById('btn-reset');
+        if (!resetArmed) {
+          resetArmed = true;
+          btn.textContent = 'Tap again to confirm';
+          clearTimeout(resetConfirmTimer);
+          resetConfirmTimer = setTimeout(() => {
+            resetArmed = false;
+            btn.textContent = 'Start over';
+          }, 4000);
+          return;
+        }
+        clearTimeout(resetConfirmTimer);
+        resetArmed = false;
+        btn.textContent = 'Start over';
+        state = { saved:{}, picked:null, name:'', goal:'', soundOn:true, range:'any' };
+        saveState();
+        renderAll();
+        playSound('undo');
+        showToast('Starting over');
+      }
+
+      // Used by the sign-in script
+      window.moneyApp = {
+        get: () => JSON.parse(JSON.stringify(state)),
+        set: (data) => {
+          state = Object.assign({ saved:{}, picked:null, name:'', goal:'', soundOn:true, range:'any', updatedAt:0 }, data);
+          try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e) {}
+          renderAll();
+        },
+        toast: showToast
+      };
+
+      // BIND
+      document.querySelectorAll('.nav-item').forEach(b =>
+        b.addEventListener('click', () => switchPage(b.dataset.page))
+      );
+      document.querySelectorAll('#range-chips .chip').forEach(c =>
+        c.addEventListener('click', () => {
+          if (state.range === c.dataset.range) return;
+          state.range = c.dataset.range;
+          saveState();
+          playSound('tab');
+          renderHome();
+        })
+      );
+      document.getElementById('btn-pick').addEventListener('click', pickNumber);
+      document.getElementById('btn-save').addEventListener('click', markAsSaved);
+
+      document.getElementById('numbers-grid').addEventListener('click', e => {
+        const cell = e.target.closest('.num-cell');
+        if (cell) toggleSaved(Number(cell.dataset.num));
+      });
+
+      document.getElementById('search-numbers').addEventListener('input', e => {
+        searchQuery = e.target.value;
+        renderNumbers();
+      });
+
+      document.querySelectorAll('.filter-row .chip').forEach(c =>
+        c.addEventListener('click', () => {
+          currentFilter = c.dataset.filter;
+          document.querySelectorAll('.filter-row .chip').forEach(x => x.classList.remove('active'));
+          c.classList.add('active');
+          playSound('tab');
+          renderNumbers();
+        })
+      );
+
+      document.getElementById('profile-name').addEventListener('input', e => {
+        state.name = e.target.value; saveState(); renderHome();
+      });
+      document.getElementById('profile-goal').addEventListener('input', e => {
+        state.goal = e.target.value; saveState(); renderHome();
+      });
+
+      document.getElementById('sound-toggle').addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        saveState();
+        renderProfile();
+        if (state.soundOn) playSound('toggle');
+        showToast(state.soundOn ? 'Sounds on' : 'Sounds off');
+      });
+
+      document.getElementById('btn-copy-backup').addEventListener('click', copyBackup);
+      document.getElementById('btn-restore').addEventListener('click', restoreBackup);
+      document.getElementById('btn-reset').addEventListener('click', resetAll);
+
+      window.addEventListener('hashchange', () => {
+        const h = location.hash.replace('#','') || 'home';
+        if (['home','numbers','progress','profile'].includes(h)) switchPage(h);
+      });
+
+      // INIT
+      loadState();
+      renderAll();
+      const initHash = location.hash.replace('#','') || 'home';
+      if (['home','numbers','progress','profile'].includes(initHash)) switchPage(initHash);
+
+      document.addEventListener('click', () => { if (state.soundOn) ensureAudio(); }, { once:true });
+    })();
+  </script>
+
+  <script type="module">
+    // 1. Paste your Firebase web config here
+    const firebaseConfig = {
+      apiKey: "PASTE_API_KEY",
+      authDomain: "PASTE_PROJECT.firebaseapp.com",
+      projectId: "PASTE_PROJECT_ID",
+      appId: "PASTE_APP_ID"
+    };
+
+    const app = window.moneyApp;
+    const $ = id => document.getElementById(id);
+    const OWNER = 'money365_owner';
+    const getOwner = () => { try { return localStorage.getItem(OWNER); } catch(e) { return null; } };
+    const setOwner = v => { try { v ? localStorage.setItem(OWNER, v) : localStorage.removeItem(OWNER); } catch(e) {} };
+
+    async function start() {
+      const base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+      const [A, B, F] = await Promise.all(['app','auth','firestore'].map(n => import(base + 'firebase-' + n + '.js')));
+      const fb = A.initializeApp(firebaseConfig);
+      const auth = B.getAuth(fb), db = F.getFirestore(fb);
+      let ref = null, timer = null, stop = null;
+
+      const push = () => F.setDoc(ref, app.get());
+      window.onStateSaved = () => {
+        if (!ref) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => push().catch(() => app.toast('Could not save online')), 800);
+      };
+
+      B.onAuthStateChanged(auth, user => {
+        if (stop) stop();
+        stop = null; ref = null;
+        $('btn-google').hidden = !!user;
+        $('btn-signout').hidden = !user;
+        $('auth-status').textContent = user ? 'Signed in as ' + user.email : 'Register or sign in with Gmail to keep your savings online.';
+        if (!user) return;
+        const mine = F.doc(db, 'users', user.uid);
+        stop = F.onSnapshot(mine, snap => {
+          if (snap.metadata.hasPendingWrites) return;
+          if (!snap.exists() && snap.metadata.fromCache) return;
+          const local = app.get(), cloud = snap.data(), owner = getOwner();
+          ref = mine;
+          setOwner(user.uid);
+          if (!cloud) {
+            if (owner && owner !== user.uid) app.set({});
+            window.onStateSaved();
+          } else if (!owner) {
+            // First sign-in on this device: keep guest savings too
+            app.set({ ...cloud, saved: { ...local.saved, ...cloud.saved }, name: cloud.name || local.name, goal: cloud.goal || local.goal });
+            window.onStateSaved();
+          } else if (owner !== user.uid || (cloud.updatedAt || 0) > (local.updatedAt || 0)) {
+            app.set(cloud);
+          } else if ((local.updatedAt || 0) > (cloud.updatedAt || 0)) {
+            window.onStateSaved();
+          }
+        }, () => app.toast('Could not load your online savings'));
+      });
+
+      $('btn-google').onclick = () => B.signInWithPopup(auth, new B.GoogleAuthProvider())
+        .catch(e => app.toast('Sign-in failed: ' + (e.code || '').replace('auth/','')));
+
+      $('btn-signout').onclick = async () => {
+        try {
+          clearTimeout(timer);
+          if (ref) await Promise.race([push(), new Promise((_, no) => setTimeout(no, 6000))]);
+        } catch(e) { return app.toast('Connect to the internet before signing out'); }
+        ref = null;
+        await B.signOut(auth);
+        setOwner(null);
+        app.set({});
+      };
+    }
+
+    const notReady = msg => { $('btn-google').onclick = () => app.toast(msg); };
+    if (firebaseConfig.apiKey.startsWith('PASTE')) notReady('Sign-in is not set up yet');
+    else start().catch(() => notReady('Sign-in could not load'));
+  </script>
+</body>
+</html>
