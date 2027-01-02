@@ -577,7 +577,6 @@
       color: var(--green-deep);
     }
 
-    /* Keep subtle gold top indicator on active tab as requested */
     .nav-item.active::before {
       content: '';
       position: absolute;
@@ -690,7 +689,7 @@
       .ph-value { font-size: 1.15rem; }
     }
 
-    /* THEMES: one gold coin accent, four paper and cover colours */
+    /* THEMES */
     :root { --ink:#0f4c3a; --bar:#c99a2e; --hero1:#17684f; --hero2:#0a3327; --shade:15,60,45; --bg:#eef3ef; }
     @media (prefers-color-scheme: dark) { :root { --ink:#a8dcc5; --shade:0,0,0; --bg:#0f1714; } }
     :root[data-theme="gold"] { color-scheme:dark; --bg:#0d1220; --card:#171e31; --text:#f4f1e8; --muted:#9ea6bc; --border:#28314a; --green:#33436e; --green-deep:#28365c; --gold:#f0cc6e; --bar:#f0cc6e; --sage:#2c2a24; --sage-pill:#292d3d; --mint-input:#202940; --ink:#f0cc6e; --hero1:#2b3a66; --hero2:#121a33; --shade:0,0,0; }
@@ -705,7 +704,6 @@
     .theme-btn { display:flex; align-items:center; gap:8px; padding:11px; border-radius:12px; border:2px solid var(--border); background:var(--card); color:var(--text); font:700 0.8rem Manrope,sans-serif; cursor:pointer; }
     .theme-btn i { width:18px; height:18px; border-radius:50%; background:var(--c); flex-shrink:0; }
     .theme-btn.active { border-color:var(--ink); }
-
 
     /* DEPTH */
     .card { border-color:transparent; box-shadow:0 1px 2px rgba(var(--shade),.08), 0 10px 24px -12px rgba(var(--shade),.25); }
@@ -735,6 +733,27 @@
     @keyframes rise { from { opacity:0; transform:translateY(10px); } }
     @keyframes drop { from { opacity:0; transform:translateY(-70px); } }
     @media (prefers-reduced-motion: reduce) { #intro * { animation:none !important; } }
+
+    /* NOTIFICATION ROW */
+    .notif-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .notif-row + .notif-row { margin-top: 12px; }
+    .notif-label { font-weight: 700; font-size: 0.94rem; }
+    .notif-sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+    .notif-time {
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--mint-input);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -916,6 +935,21 @@
         </div>
       </div>
 
+      <!-- NEW NOTIFICATION CARD -->
+      <div class="card">
+        <div class="notif-row">
+          <div>
+            <div class="notif-label">Enable notifications</div>
+            <div class="notif-sub" id="notif-status">Daily reminder "Time to save"</div>
+          </div>
+          <button class="toggle" id="notif-toggle" aria-label="Enable notifications"></button>
+        </div>
+        <div class="notif-row">
+          <div class="notif-label">Notification time</div>
+          <input type="time" class="notif-time" id="notif-time" value="19:00">
+        </div>
+      </div>
+
       <div class="card">
         <div class="toggle-row">
           <span style="font-weight:700; font-size:0.94rem;">Sounds</span>
@@ -1046,7 +1080,6 @@
         if (window.onStateSaved) window.onStateSaved();
       }
 
-      // SOUND
       function ensureAudio() {
         if (!state.soundOn) return null;
         if (!audioCtx) {
@@ -1099,7 +1132,6 @@
         toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
       }
 
-      // RENDER HOME
       function renderHome() {
         const total = getTotalSaved();
         const done = getDoneCount();
@@ -1116,7 +1148,6 @@
         if (total >= TOTAL_SAVINGS) {
           document.getElementById('home-remaining').textContent = 'Challenge complete!';
         } else {
-          const g = state.goal.trim() ? ` for ${state.goal.trim()}` : ' remaining for रु 66,795';
           document.getElementById('home-remaining').textContent =
             state.goal.trim() ? `${formatMoney(remaining)} remaining for ${state.goal.trim()}` : `${formatMoney(remaining)} remaining for ${formatMoney(TOTAL_SAVINGS)}`;
         }
@@ -1128,7 +1159,6 @@
         document.getElementById('btn-save').disabled = !state.picked;
         document.getElementById('stat-done').textContent = done;
 
-        // streak
         const savedDates = new Set(Object.values(state.saved).map(iso => localDay(iso)));
         let streak = 0;
         let d = new Date();
@@ -1139,7 +1169,6 @@
         }
         document.getElementById('stat-streak').textContent = streak;
 
-        // saved today
         const t = todayISO();
         let todaySum = 0;
         for (const [num, iso] of Object.entries(state.saved)) {
@@ -1148,7 +1177,6 @@
         document.getElementById('stat-today').textContent = formatMoney(todaySum);
       }
 
-      // RENDER NUMBERS
       function renderNumbers() {
         const grid = document.getElementById('numbers-grid');
         const doneSet = new Set(Object.keys(state.saved).map(Number));
@@ -1169,7 +1197,6 @@
         grid.innerHTML = html || '<div class="empty" style="grid-column:1/-1;">No numbers match.</div>';
       }
 
-      // RENDER PROGRESS
       function renderProgress() {
         const total = getTotalSaved();
         const done = getDoneCount();
@@ -1179,7 +1206,6 @@
         const avg = done > 0 ? Math.round(total / done) : 0;
         document.getElementById('progress-avg').textContent = formatMoney(avg);
 
-        // expected finish
         const dates = Object.values(state.saved).map(iso => localDay(iso)).sort();
         const finishEl = document.getElementById('progress-finish');
         if (done >= 365) {
@@ -1196,7 +1222,6 @@
           finishEl.textContent = finish.toLocaleString('en', { month:'short', year:'numeric' });
         }
 
-        // by month
         const monthBars = document.getElementById('month-bars');
         const now = new Date();
         const months = [];
@@ -1215,7 +1240,7 @@
           if (map[k]) map[k].total += Number(num);
         }
         const maxVal = Math.max(1, ...months.map(m => m.total));
-        monthBars.innerHTML = months.filter(m => m.total > 0 || true).map(m => {
+        monthBars.innerHTML = months.map(m => {
           const w = Math.round((m.total / maxVal) * 100);
           return `<div class="month-row">
             <div class="month-label">${m.label}</div>
@@ -1224,7 +1249,6 @@
           </div>`;
         }).join('');
 
-        // milestones
         document.getElementById('milestone-list').innerHTML = MILESTONES.map(ms => {
           const reached = total >= ms;
           const left = Math.max(0, ms - total);
@@ -1239,7 +1263,6 @@
           </div>`;
         }).join('');
 
-        // recent
         const entries = Object.entries(state.saved)
           .map(([num, iso]) => ({ num:Number(num), iso }))
           .sort((a,b) => (a.iso < b.iso ? 1 : -1))
@@ -1297,7 +1320,6 @@
         renderProfile();
       }
 
-      // ACTIONS
       function pickNumber() {
         const unused = getUnusedInRange(state.range);
         if (!unused.length) return showToast('No unused numbers in this range');
@@ -1365,7 +1387,6 @@
         if (page === 'profile') renderProfile();
       }
 
-      // BACKUP
       function copyBackup() {
         try {
           const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
@@ -1405,7 +1426,6 @@
         } catch(e) { showToast('Invalid backup code'); }
       }
 
-      // RESET
       function resetAll() {
         const btn = document.getElementById('btn-reset');
         if (!resetArmed) {
@@ -1428,7 +1448,6 @@
         showToast('Starting over');
       }
 
-      // Used by the sign-in script
       window.moneyApp = {
         get: () => JSON.parse(JSON.stringify(state)),
         set: (data) => {
@@ -1439,7 +1458,6 @@
         toast: showToast
       };
 
-      // BIND
       document.getElementById('currency').innerHTML = Object.entries(CURRENCIES)
         .map(([code, c]) => `<option value="${code}">${c[0]} ${c[1]}</option>`).join('');
       document.getElementById('currency').addEventListener('change', e => {
@@ -1510,7 +1528,146 @@
         if (['home','numbers','progress','profile'].includes(h)) switchPage(h);
       });
 
-      // INIT
+      // NOTIFICATION UI LOGIC
+      (function notificationUI() {
+        const toggle = document.getElementById('notif-toggle');
+        const timeInput = document.getElementById('notif-time');
+        const status = document.getElementById('notif-status');
+        const WORKER = 'https://savings-reminder.jameskhatri37.workers.dev';
+
+        function urlBase64ToUint8Array(base64String) {
+          const padding = '='.repeat((4 - base64String.length % 4) % 4);
+          const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+          const raw = atob(base64);
+          const arr = new Uint8Array(raw.length);
+          for (let i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+          return arr;
+        }
+
+        function setUI(on) {
+          toggle.classList.toggle('on', on);
+          status.textContent = on
+            ? 'Daily reminder is ON'
+            : 'Daily reminder "Time to save"';
+        }
+
+        async function refreshUI() {
+          if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+            status.textContent = 'Notifications not supported';
+            return;
+          }
+          try {
+            const reg = await navigator.serviceWorker.getRegistration('/sw.js');
+            const sub = reg ? await reg.pushManager.getSubscription() : null;
+            if (sub) {
+              setUI(true);
+              try {
+                const stored = localStorage.getItem('money365_notif_time');
+                if (stored) timeInput.value = stored;
+              } catch(e) {}
+            } else {
+              setUI(false);
+              try {
+                const stored = localStorage.getItem('money365_notif_time');
+                if (stored) timeInput.value = stored;
+              } catch(e) {}
+            }
+          } catch(e) {
+            setUI(false);
+          }
+        }
+
+        async function enable() {
+          if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+            return showToast('Notifications not supported');
+          }
+          try {
+            const perm = await Notification.requestPermission();
+            if (perm !== 'granted') {
+              return showToast('Notifications blocked');
+            }
+            const reg = await navigator.serviceWorker.register('/sw.js');
+            await navigator.serviceWorker.ready;
+            const keyRes = await fetch(WORKER + '/key');
+            const { key } = await keyRes.json();
+            const sub = await reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: urlBase64ToUint8Array(key)
+            });
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            const time = timeInput.value || '19:00';
+            try { localStorage.setItem('money365_notif_time', time); } catch(e) {}
+            await fetch(WORKER + '/subscribe', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                endpoint: sub.endpoint,
+                time,
+                tz
+              })
+            });
+            setUI(true);
+            showToast('Notifications enabled');
+          } catch(e) {
+            console.error(e);
+            showToast('Could not enable notifications');
+          }
+        }
+
+        async function disable() {
+          try {
+            const reg = await navigator.serviceWorker.getRegistration('/sw.js');
+            const sub = reg ? await reg.pushManager.getSubscription() : null;
+            if (sub) {
+              await fetch(WORKER + '/unsubscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ endpoint: sub.endpoint })
+              });
+              await sub.unsubscribe();
+            }
+            setUI(false);
+            showToast('Notifications turned off');
+          } catch(e) {
+            showToast('Could not turn off');
+          }
+        }
+
+        toggle.addEventListener('click', async () => {
+          const isOn = toggle.classList.contains('on');
+          if (isOn) await disable();
+          else await enable();
+        });
+
+        timeInput.addEventListener('change', async () => {
+          const time = timeInput.value;
+          try { localStorage.setItem('money365_notif_time', time); } catch(e) {}
+          const reg = await navigator.serviceWorker.getRegistration('/sw.js');
+          const sub = reg ? await reg.pushManager.getSubscription() : null;
+          if (sub) {
+            try {
+              const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+              await fetch(WORKER + '/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  endpoint: sub.endpoint,
+                  time,
+                  tz
+                })
+              });
+              showToast('Time updated');
+            } catch(e) {
+              showToast('Could not update time');
+            }
+          } else {
+            showToast('Enable notifications first');
+          }
+        });
+
+        refreshUI();
+      })();
+
       loadState();
       renderAll();
       const initHash = location.hash.replace('#','') || 'home';
@@ -1521,7 +1678,6 @@
   </script>
 
   <script type="module">
-    // 1. Paste your Firebase web config here
     const firebaseConfig = {
       apiKey: "AIzaSyDmVq-ek1dfThWR-oheb0rpq1LTXHGHD4Y",
       authDomain: "savings365-351d1.firebaseapp.com",
@@ -1568,7 +1724,6 @@
             if (owner && owner !== user.uid) app.set({});
             window.onStateSaved();
           } else if (!owner) {
-            // First sign-in on this device: keep guest savings too
             app.set({ ...cloud, saved: { ...local.saved, ...cloud.saved }, name: cloud.name || local.name, goal: cloud.goal || local.goal, currency: cloud.currency || local.currency, theme: cloud.theme || local.theme });
             window.onStateSaved();
           } else if (owner !== user.uid || (cloud.updatedAt || 0) > (local.updatedAt || 0)) {
