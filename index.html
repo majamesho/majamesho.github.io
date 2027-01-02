@@ -689,9 +689,92 @@
       .hero .total { font-size: 1.95rem; }
       .ph-value { font-size: 1.15rem; }
     }
+
+    /* THEMES: one gold coin accent, four paper and cover colours */
+    :root { --ink:#0f4c3a; --bar:#c99a2e; --hero1:#17684f; --hero2:#0a3327; --shade:15,60,45; --bg:#eef3ef; }
+    @media (prefers-color-scheme: dark) { :root { --ink:#a8dcc5; --shade:0,0,0; --bg:#0f1714; } }
+    :root[data-theme="gold"] { color-scheme:dark; --bg:#0d1220; --card:#171e31; --text:#f4f1e8; --muted:#9ea6bc; --border:#28314a; --green:#33436e; --green-deep:#28365c; --gold:#f0cc6e; --bar:#f0cc6e; --sage:#2c2a24; --sage-pill:#292d3d; --mint-input:#202940; --ink:#f0cc6e; --hero1:#2b3a66; --hero2:#121a33; --shade:0,0,0; }
+    :root[data-theme="blue"] { color-scheme:light; --bg:#ecf2f8; --card:#fff; --text:#0f2540; --muted:#5a6d85; --border:#dde6f0; --green:#1c5a96; --green-deep:#164a7d; --gold:#f2cd74; --bar:#c99a2e; --sage:#e2edf8; --sage-pill:#e4eef9; --mint-input:#e9f1f9; --ink:#164a7d; --hero1:#2470b5; --hero2:#0f355e; --shade:22,74,125; }
+    :root[data-theme="sunrise"] { color-scheme:light; --bg:#fbf3ee; --card:#fffdfb; --text:#33141a; --muted:#80626a; --border:#f0dfda; --green:#8e2740; --green-deep:#7a1f36; --gold:#ffc857; --bar:#d99a1e; --sage:#fbe8de; --sage-pill:#f8e6e6; --mint-input:#f8ece7; --ink:#7a1f36; --hero1:#a83248; --hero2:#5c1428; --shade:122,31,54; }
+    .btn-outline, .num-cell.done, .nav-item.active { color: var(--ink); }
+    .btn-outline { border-color: var(--ink); }
+    .ms-status.reached { color: var(--ink); }
+    .month-amount { width:auto; min-width:66px; white-space:nowrap; }
+    .select { width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--mint-input); color:var(--text); font:600 0.94rem Manrope,sans-serif; }
+    .themes { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .theme-btn { display:flex; align-items:center; gap:8px; padding:11px; border-radius:12px; border:2px solid var(--border); background:var(--card); color:var(--text); font:700 0.8rem Manrope,sans-serif; cursor:pointer; }
+    .theme-btn i { width:18px; height:18px; border-radius:50%; background:var(--c); flex-shrink:0; }
+    .theme-btn.active { border-color:var(--ink); }
+
+
+    /* DEPTH */
+    .card { border-color:transparent; box-shadow:0 1px 2px rgba(var(--shade),.08), 0 10px 24px -12px rgba(var(--shade),.25); }
+    :root[data-theme="gold"] .card { border-color:var(--border); }
+    .hero, .progress-hero { position:relative; overflow:hidden; background:linear-gradient(150deg,var(--hero1),var(--hero2)); box-shadow:0 16px 28px -14px rgba(var(--shade),.6), inset 0 1px 0 rgba(255,255,255,.16); }
+    .hero::after { content:''; position:absolute; right:-34px; top:-34px; width:120px; height:120px; border-radius:50%; border:12px double var(--gold); opacity:.22; }
+    .btn { box-shadow:0 2px 6px rgba(var(--shade),.1); }
+    .btn-primary { background:linear-gradient(180deg,var(--hero1),var(--green-deep)); box-shadow:0 8px 16px -8px rgba(var(--shade),.6), inset 0 1px 0 rgba(255,255,255,.18); }
+    .chip.active { background:var(--green-deep); box-shadow:0 4px 10px -4px rgba(var(--shade),.6); }
+    .num-cell { box-shadow:0 2px 4px rgba(var(--shade),.1); }
+    .num-cell.done { background:radial-gradient(circle at 35% 30%,#fff1bd,#e9bd55 70%,#c8962c); border-color:#c8962c; border-radius:50%; color:#4a3305; text-decoration:none; box-shadow:inset 0 0 0 2px rgba(255,255,255,.45), 0 2px 4px rgba(0,0,0,.18); }
+    .num-cell.picked { border-color:var(--bar); box-shadow:0 0 0 3px var(--bar); }
+    .bar-fill { background:var(--bar); }
+    .bottom-nav { border-top:none; border-radius:20px 20px 0 0; box-shadow:0 -6px 20px rgba(var(--shade),.14); }
+    .theme-btn { flex-direction:column; align-items:stretch; padding:6px 6px 9px; box-shadow:0 4px 10px -6px rgba(var(--shade),.5); }
+    .theme-btn i { position:relative; width:auto; height:46px; border-radius:8px; background:linear-gradient(150deg,var(--c),#0c0f1a 170%); }
+    .theme-btn i::after { content:''; position:absolute; right:10px; bottom:9px; width:16px; height:16px; border-radius:50%; background:#f0cc6e; }
+
+    /* INTRO */
+    #intro { position:fixed; inset:0; z-index:500; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; background:var(--bg); transition:opacity .35s; }
+    #intro.hide { opacity:0; pointer-events:none; }
+    .intro-logo { position:relative; width:112px; height:112px; }
+    .intro-logo img { width:100%; height:100%; border-radius:26px; animation:rise .6s ease both; }
+    .intro-coin { position:absolute; top:-16px; right:-14px; width:38px; height:38px; border-radius:50%; background:var(--gold); border:3px solid var(--bg); animation:drop .55s .35s cubic-bezier(.3,1.5,.5,1) both; }
+    .intro-name { font-size:1.25rem; font-weight:800; animation:rise .6s .3s ease both; }
+    #intro-tap { font-size:.85rem; color:var(--muted); visibility:hidden; }
+    @keyframes rise { from { opacity:0; transform:translateY(10px); } }
+    @keyframes drop { from { opacity:0; transform:translateY(-70px); } }
+    @media (prefers-reduced-motion: reduce) { #intro * { animation:none !important; } }
   </style>
 </head>
 <body>
+  <div id="intro">
+    <div class="intro-logo"><img src="/icon-192.png" alt=""><div class="intro-coin"></div></div>
+    <div class="intro-name">365 Savings</div>
+    <div id="intro-tap">Tap to start</div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('intro'), data = {};
+      try { data = JSON.parse(localStorage.getItem('savings365_data_v2')) || {}; } catch (e) {}
+      if (data.theme) document.documentElement.dataset.theme = data.theme;
+      var ctx = null, rang = false;
+      if (data.soundOn !== false) {
+        try { ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume().catch(function(){}); } catch (e) {}
+      }
+      function ting() {
+        if (!ctx || rang || ctx.state !== 'running') return;
+        rang = true;
+        [1318, 1976].forEach(function (f, i) {
+          var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * 0.09;
+          o.frequency.value = f;
+          g.gain.setValueAtTime(0.06, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.7);
+          o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.7);
+        });
+      }
+      function close() { el.classList.add('hide'); setTimeout(function () { el.remove(); }, 400); }
+      setTimeout(ting, 700);
+      setTimeout(function () {
+        if (ctx && !rang) document.getElementById('intro-tap').style.visibility = 'visible';
+        else close();
+      }, 1800);
+      el.addEventListener('click', function () {
+        if (ctx && !rang) { ctx.resume().then(function () { ting(); setTimeout(close, 500); }).catch(close); setTimeout(close, 900); }
+        else close();
+      });
+    })();
+  </script>
   <div class="app">
     <!-- HOME -->
     <div class="page active" id="page-home">
@@ -818,6 +901,22 @@
       </div>
 
       <div class="card">
+        <div class="input-group">
+          <label for="currency">Currency</label>
+          <select class="select" id="currency"></select>
+        </div>
+        <div class="input-group" style="margin-bottom:0;">
+          <label>Theme</label>
+          <div class="themes" id="themes">
+            <button class="theme-btn" data-theme-id="green"><i style="--c:#17684f"></i>Money Green</button>
+            <button class="theme-btn" data-theme-id="gold"><i style="--c:#2b3a66"></i>Midnight Vault</button>
+            <button class="theme-btn" data-theme-id="blue"><i style="--c:#2470b5"></i>Himalayan Blue</button>
+            <button class="theme-btn" data-theme-id="sunrise"><i style="--c:#a83248"></i>Marigold Festival</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
         <div class="toggle-row">
           <span style="font-weight:700; font-size:0.94rem;">Sounds</span>
           <button class="toggle on" id="sound-toggle" aria-label="Toggle sounds"></button>
@@ -871,6 +970,9 @@
       const MILESTONES = [1000, 5000, 10000, 25000, 50000, 66795];
       const RANGE_MAP = { any:[1,365], light:[1,100], medium:[101,250], high:[251,365] };
 
+      const CURRENCIES = { NPR:['रु','Nepali Rupee'], INR:['₹','Indian Rupee'], USD:['$','US Dollar'], EUR:['€','Euro'], GBP:['£','British Pound'], AUD:['A$','Australian Dollar'], JPY:['¥','Japanese Yen'], KRW:['₩','Korean Won'], AED:['AED','UAE Dirham'], QAR:['QR','Qatari Riyal'] };
+      const THEMES = ['green','gold','blue','sunrise'];
+
       let state = { saved:{}, picked:null, name:'', goal:'', soundOn:true, range:'any' };
       let currentFilter = 'all';
       let searchQuery = '';
@@ -880,7 +982,8 @@
       let toastTimer = null;
 
       function formatMoney(n) {
-        return 'रु ' + Number(n).toLocaleString('en-IN');
+        const code = CURRENCIES[state.currency] ? state.currency : 'NPR';
+        return CURRENCIES[code][0] + ' ' + Number(n).toLocaleString(code === 'NPR' || code === 'INR' ? 'en-IN' : 'en-US');
       }
 
       function todayISO() {
@@ -923,6 +1026,8 @@
               state.goal = typeof p.goal === 'string' ? p.goal : '';
               state.soundOn = typeof p.soundOn === 'boolean' ? p.soundOn : true;
               state.range = RANGE_MAP[p.range] ? p.range : 'any';
+              state.currency = p.currency;
+              state.theme = p.theme;
               state.updatedAt = Number(p.updatedAt) || 0;
             }
           }
@@ -1157,7 +1262,35 @@
         document.getElementById('sound-toggle').classList.toggle('on', state.soundOn);
       }
 
+      const SINCE = 'money365_since';
+      const NEED_DAYS = { gold:0, sunrise:90 };
+      function lockText(id) {
+        if (!(id in NEED_DAYS)) return '';
+        let since = 0;
+        try { since = Number(localStorage.getItem(SINCE)) || 0; } catch(e) {}
+        if (!since) return NEED_DAYS[id] ? 'Sign in, then 90 days' : 'Sign in with Google';
+        const left = Math.ceil(NEED_DAYS[id] - (Date.now() - since) / 86400000);
+        return left > 0 ? `${left} days to go` : '';
+      }
+      window.setMember = since => {
+        try { since ? localStorage.setItem(SINCE, since) : localStorage.removeItem(SINCE); } catch(e) {}
+        applyLook();
+      };
+
+      function applyLook() {
+        const theme = THEMES.includes(state.theme) && !lockText(state.theme) ? state.theme : 'green';
+        document.documentElement.dataset.theme = theme;
+        document.getElementById('currency').value = CURRENCIES[state.currency] ? state.currency : 'NPR';
+        document.querySelectorAll('.theme-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.themeId === theme);
+          const lock = lockText(b.dataset.themeId);
+          b.querySelector('small')?.remove();
+          if (lock) b.insertAdjacentHTML('beforeend', `<small>🔒 ${lock}</small>`);
+        });
+      }
+
       function renderAll() {
+        applyLook();
         renderHome();
         renderNumbers();
         renderProgress();
@@ -1261,6 +1394,8 @@
           state.goal = typeof parsed.goal === 'string' ? parsed.goal : '';
           state.soundOn = typeof parsed.soundOn === 'boolean' ? parsed.soundOn : true;
           state.range = RANGE_MAP[parsed.range] ? parsed.range : 'any';
+          state.currency = parsed.currency || 'NPR';
+          state.theme = parsed.theme || 'green';
           state.picked = null;
           saveState();
           renderAll();
@@ -1305,6 +1440,17 @@
       };
 
       // BIND
+      document.getElementById('currency').innerHTML = Object.entries(CURRENCIES)
+        .map(([code, c]) => `<option value="${code}">${c[0]} ${c[1]}</option>`).join('');
+      document.getElementById('currency').addEventListener('change', e => {
+        state.currency = e.target.value; saveState(); renderAll(); showToast('Currency changed');
+      });
+      document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click', () => {
+        const lock = lockText(b.dataset.themeId);
+        if (lock) return showToast('🔒 ' + lock);
+        state.theme = b.dataset.themeId; saveState(); applyLook(); playSound('tab');
+      }));
+
       document.querySelectorAll('.nav-item').forEach(b =>
         b.addEventListener('click', () => switchPage(b.dataset.page))
       );
@@ -1406,6 +1552,7 @@
       B.onAuthStateChanged(auth, user => {
         if (stop) stop();
         stop = null; ref = null;
+        window.setMember(user ? Date.parse(user.metadata.creationTime) : 0);
         $('btn-google').hidden = !!user;
         $('btn-signout').hidden = !user;
         $('auth-status').textContent = user ? 'Signed in as ' + user.email : 'Register or sign in with Gmail to keep your savings online.';
@@ -1422,7 +1569,7 @@
             window.onStateSaved();
           } else if (!owner) {
             // First sign-in on this device: keep guest savings too
-            app.set({ ...cloud, saved: { ...local.saved, ...cloud.saved }, name: cloud.name || local.name, goal: cloud.goal || local.goal });
+            app.set({ ...cloud, saved: { ...local.saved, ...cloud.saved }, name: cloud.name || local.name, goal: cloud.goal || local.goal, currency: cloud.currency || local.currency, theme: cloud.theme || local.theme });
             window.onStateSaved();
           } else if (owner !== user.uid || (cloud.updatedAt || 0) > (local.updatedAt || 0)) {
             app.set(cloud);
